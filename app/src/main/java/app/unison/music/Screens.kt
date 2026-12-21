@@ -3,7 +3,6 @@ package app.unison.music
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -291,12 +290,11 @@ fun RoomScreen(s: UiState, vm: UnisonVM) {
                 ) {
                     Box(Modifier.size(44.dp).clip(CircleShape).background(Color.Black))
                     Box(Modifier.size(10.dp).clip(CircleShape).background(Yellow))
-                    AnimatedVisibility(
-                        visible = playing,
-                        modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp),
-                        enter = fadeIn(tween(300)),
-                        exit = fadeOut(tween(200)),
-                    ) { EqBadge() }
+                    if (amp > 0f) {
+                        EqBadge(
+                            Modifier.align(Alignment.BottomEnd).padding(6.dp).graphicsLayer { alpha = amp },
+                        )
+                    }
                 }
                 Text(
                     pb?.trackTitle ?: "Ничего не играет",
